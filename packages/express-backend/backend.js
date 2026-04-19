@@ -116,7 +116,7 @@ app.delete("/users/:id", (req, res) => {
       res.status(404).send("Resource not found.");
   } else {
     deleteUser(userToDel);
-    res.status(203).send();
+    res.status(204).send();
   }
 
 });
