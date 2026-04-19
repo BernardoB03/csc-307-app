@@ -15,7 +15,12 @@ function MyApp() {
 
   function updateList(person) {
     postUser(person)
-      .then(() => setCharacters([...characters, person]))
+      .then((res) => {
+	if(res.status === 201) return res.json();
+      })
+      .then((data) => { 
+	if(data) setCharacters([...characters, data]);
+      })
       .catch((error) => {
         console.log(error);
       });

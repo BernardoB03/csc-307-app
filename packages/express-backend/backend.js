@@ -96,19 +96,29 @@ const addUser = (user) => {
 };
 
 app.post("/users", (req, res) => {
-  const userToAdd = req.body;
+  const userToAdd = {
+    id: Math.round(Math.random() * 100000),
+    name: req.body.name,
+    job: req.body.job
+  };
   addUser(userToAdd);
-  res.send();
+  res.status(201).send(userToAdd);
 });
 
 const deleteUser = (id) => {
   users["users_list"] = users["users_list"].filter(user => user["id"] !== id);
 }
 
-app.delete("/users", (req, res) => {
-  const userToDel = req.body["id"];
-  deleteUser(userToDel);
-  res.send();
+app.delete("/users/:id", (req, res) => {
+  const userToDel = req.params["id"];
+  let result = findUserById(userToDel);
+  if (result === undefined) {
+      res.status(404).send("Resource not found.");
+  } else {
+    deleteUser(userToDel);
+    res.status(203).send();
+  }
+
 });
 
 app.listen(port, () => {
