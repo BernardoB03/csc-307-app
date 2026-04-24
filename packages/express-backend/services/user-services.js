@@ -18,6 +18,8 @@ function getUsers(name, job) {
     promise = findUserByName(name);
   } else if (job && !name) {
     promise = findUserByJob(job);
+  } else if(job && name) {
+    promise = findUserByNameAndJob(name, job);
   }
   return promise;
 }
@@ -32,6 +34,12 @@ function addUser(user) {
   return promise;
 }
 
+function deleteUser(id) {
+  let promise = userModel.findByIdAndDelete({_id: id});
+  return promise;
+		
+}
+
 function findUserByName(name) {
   return userModel.find({ name: name });
 }
@@ -40,10 +48,15 @@ function findUserByJob(job) {
   return userModel.find({ job: job });
 }
 
+function findUserByNameAndJob(name, job) {
+  return userModel.find({name: name, job: job});
+}
+
 export default {
   addUser,
   getUsers,
   findUserById,
   findUserByName,
   findUserByJob,
+  deleteUser
 };

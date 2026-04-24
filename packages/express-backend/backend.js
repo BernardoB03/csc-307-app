@@ -63,20 +63,16 @@ app.post("/users", (req, res) => {
   });
 });
 
-const deleteUser = (id) => {
-  users["users_list"] = users["users_list"].filter(user => user["id"] !== id);
-}
+
 
 app.delete("/users/:id", (req, res) => {
   const userToDel = req.params["id"];
-  let result = findUserById(userToDel);
-  if (result === undefined) {
-      res.status(404).send("Resource not found.");
-  } else {
-    deleteUser(userToDel);
-    res.status(204).send();
-  }
-
+  userService.deleteUser(userToDel)
+    .then((result) => {
+      if (result === undefined || result === null)
+        res.status(404).send("Resource not found.");
+      else res.status(204).send();
+    });
 });
 
 app.listen(port, () => {
